@@ -111,7 +111,7 @@ Duas formas de conectar, em **Configurações → Conexões**:
 | Modo | Como funciona | Quando usar |
 | --- | --- | --- |
 | **QR Code (Baileys) — não oficial** | Pareia um número comum lendo o QR, igual ao WhatsApp Web. A sessão fica em `data/baileys-auth/`. Reconecta sozinho se a conexão cair (inclusive o reinício que o WhatsApp pede logo depois da leitura do QR). | Começar rápido, sem conta Meta. |
-| **API oficial (Meta Cloud API)** | Envio via `graph.facebook.com/v21.0/{phone-number-id}/messages`. Webhook em `/api/whatsapp/webhook` (verificação `hub.verify_token` + assinatura `X-Hub-Signature-256` conferida sobre o corpo cru). | Operação com número verificado. |
+| **API oficial (Meta Cloud API)** | Envio via `graph.facebook.com/v26.0/{phone-number-id}/messages`. Webhook em `/api/whatsapp/webhook` (verificação `hub.verify_token` + assinatura `X-Hub-Signature-256` conferida sobre o corpo cru). | Operação com número verificado. |
 
 > ⚠️ **Baileys não é oficial.** Ele imita o WhatsApp Web e não tem aval da Meta: disparo em massa ou automação agressiva pode bloquear o número. Para CRM em produção use a API oficial; o QR serve para testar ou para volume baixo num número secundário.
 
@@ -133,6 +133,24 @@ A IA espera o cliente ficar alguns segundos sem mandar nada (padrão: 8) e respo
 Use `{nome}` no texto para o primeiro nome do cliente. As respostas aparecem na conversa com a etiqueta **Resposta automática**; as da IA, com a etiqueta **IA**. API: `GET/POST /api/settings/auto-reply` e `POST /api/settings/auto-reply/test`.
 
 A conversa segue o visual do WhatsApp: balões verde/branco, separador de dia, `*negrito*`, `_itálico_`, `~riscado~` e links clicáveis, em tema claro e escuro.
+
+## Mensalidades
+
+Em **Mensalidades** ficam os serviços recorrentes de cada cliente (licença, consultoria, IPTV ou outro), cada um com valor e vencimento próprios.
+
+1. Cadastre o cliente em **Clientes** e o serviço em **Mensalidades → Novo serviço**.
+2. Em **Conexões → Checkout → Mercado Pago**, salve o access token de produção. O ZapFlow consulta os pagamentos a cada 5 minutos: o que foi pago pelo link recebe baixa, avança o vencimento e entra no Financeiro. Para baixa na hora, cadastre no Mercado Pago o webhook mostrado ali (evento **Pagamentos**) e salve a assinatura secreta.
+3. Em **Mensalidades → Ajustes**, confira as mensagens e ligue os avisos automáticos (vêm desligados).
+
+- Sem resposta do Mercado Pago, ninguém é cobrado. Pix feito fora do link aparece em **Pagamentos para conferir**, se o Mercado Pago o informar, ou é marcado à mão.
+- **O que você ainda não renovou** compara a data da licença ou do acesso com o que o cliente já pagou. O resumo diário chega no sino e no seu WhatsApp, se você ligar os avisos no sino.
+- Só o tipo **Licença** pode ser consultado sozinho em um site, por um endereço com `{codigo}`. Nos outros, a data é digitada.
+
+Com a **API oficial da Meta**, crie e aprove estes modelos (categoria Utilidade, idioma pt_BR):
+
+- `cobranca_lembrete`: `Olá, {{1}}! A mensalidade de {{2}}, no valor de {{3}}, vence em {{4}}. Pague em {{5}} e, se já pagou, desconsidere.`
+- `cobranca_atraso`: `Olá, {{1}}. Não identificamos o pagamento de {{2}}, no valor de {{3}}, vencido em {{4}}. Regularize em {{5}} ou responda com o comprovante.`
+- `pagamento_confirmado`: `Olá, {{1}}! Recebemos o pagamento de {{2}}, no valor de {{3}}. Próximo vencimento: {{4}}. Obrigado!`
 
 ## Destaques de operação
 

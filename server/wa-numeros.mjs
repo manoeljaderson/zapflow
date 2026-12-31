@@ -470,6 +470,8 @@ export function _comandoParaTeste(unidadeId, numeroId, cmd, prazoMs = 2000) {
 }
 
 // ─── Envio ──────────────────────────────────────────────────────────────────
+// v21.0 sai do ar em 21/01/2027 (changelog da Graph API).
+export const META_API = 'https://graph.facebook.com/v26.0';
 /** Envio por API HTTP (Meta, Evolution, Z-API, UAZAPI, WAHA). */
 export async function enviarPorApi(prov, cfg, phone, text) {
   const digits = digitos(phone);
@@ -484,7 +486,7 @@ export async function enviarPorApi(prov, cfg, phone, text) {
     if (prov === 'meta') {
       if (!cfg.phoneNumberId || !cfg.token) return falha('API Oficial da Meta não configurada (Phone Number ID ou Token ausente).');
       return await pedir(
-        `https://graph.facebook.com/v21.0/${encodeURIComponent(cfg.phoneNumberId)}/messages`,
+        `${META_API}/${encodeURIComponent(cfg.phoneNumberId)}/messages`,
         {
           method: 'POST',
           headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },

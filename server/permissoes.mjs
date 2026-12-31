@@ -520,6 +520,9 @@ const REGRAS = [
   [/^\/api\/rastro\//, 'clientes'],
   [/^\/api\/(products|suppliers|catalog)(\/|$)/, 'catalogo'],
   [/^\/api\/(finance|expenses|daily-close)(\/|$)/, 'financeiro'],
+  // Mensalidades: a configuração tem endereço e segredo do site consultado; o resto é cobrança.
+  [/^\/api\/mensalidades\/config$/, 'configuracoes'],
+  [/^\/api\/mensalidades(\/|$)/, 'financeiro'],
   [/^\/api\/settings\/pix$/, 'financeiro'],
   // Credenciais e conexão do Google são da unidade inteira: quem mexe é Configurações.
   [/^\/api\/integrations\/google-calendar\/(config|auth-url|select-calendar|disconnect|sync)$/, 'configuracoes'],
@@ -551,7 +554,7 @@ const DELETE_DA_PROPRIA_AUTORIA = [/^\/api\/contacts\/[^/]+\/notas\/[^/]+$/];
 // DELETEs do que é só da pessoa (a rota confere): valem como "ver" do módulo.
 const DELETE_DO_PROPRIO = [/^\/api\/consult\/chats\/[^/]+$/];
 // POST que mexe num processo que já existe (andar etapa, prazo, entregável): pede "editar", não "criar".
-const POST_DE_EDICAO = [/^\/api\/processos\/(?!modelos(\/|$))[^/]+\/.+/, /^\/api\/contacts\/[^/]+\/(transferir|funil|combinados|vendedor|frequencia|perdido|reativar)$/, /^\/api\/pos-venda\/[^/]+\/.+/, /^\/api\/carteira\/(recalcular|transferir)$/, /^\/api\/negociacoes\/[^/]+\/(enviar|decidir)$/, /^\/api\/contratos\/[^/]+\/(encerrar|renovar)$/, /^\/api\/comissoes\/(pagar|[^/]+\/cancelar)$/, /^\/api\/pacotes\/(usos\/)?[^/]+\/(usar|cancelar|desfazer)$/];
+const POST_DE_EDICAO = [/^\/api\/mensalidades\/(verificar$|(servicos|cobrancas|pagamentos|mensagens)\/[^/]+\/.+)/, /^\/api\/processos\/(?!modelos(\/|$))[^/]+\/.+/, /^\/api\/contacts\/[^/]+\/(transferir|funil|combinados|vendedor|frequencia|perdido|reativar)$/, /^\/api\/pos-venda\/[^/]+\/.+/, /^\/api\/carteira\/(recalcular|transferir)$/, /^\/api\/negociacoes\/[^/]+\/(enviar|decidir)$/, /^\/api\/contratos\/[^/]+\/(encerrar|renovar)$/, /^\/api\/comissoes\/(pagar|[^/]+\/cancelar)$/, /^\/api\/pacotes\/(usos\/)?[^/]+\/(usar|cancelar|desfazer)$/];
 
 const ACAO_DO_METODO = { GET: 'ver', HEAD: 'ver', POST: 'criar', PUT: 'editar', PATCH: 'editar', DELETE: 'apagar' };
 

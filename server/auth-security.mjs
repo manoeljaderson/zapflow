@@ -413,6 +413,7 @@ const PUBLIC_API_PATHS = new Set([
   '/api/auth/login',
   '/api/auth/logout',
   '/api/whatsapp/webhook',
+  '/api/webhooks/mercadopago', // sem login: só entra com a assinatura do Mercado Pago
   '/api/integrations/google-calendar/callback',
 ]);
 

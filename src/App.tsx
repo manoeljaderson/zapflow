@@ -74,6 +74,7 @@ import {
   CalendarRange,
   LockKeyhole,
   Heart,
+  CalendarClock,
 } from 'lucide-react';
 import type { AgentSkillItem, BootstrapData, ChatMessage, Contact, OrderItem } from './types';
 import { VoiceMessagePlayer } from './components/VoiceMessagePlayer';
@@ -143,6 +144,7 @@ const ContratosModule = lazyNamed(() => import('./components/ContratosModule'), 
 const MesaModule = lazyNamed(() => import('./components/MesaModule'), 'MesaModule');
 const EquipeOperacao = lazyNamed(() => import('./components/EquipeOperacao'), 'EquipeOperacao');
 const TrackingModule = lazyNamed(() => import('./components/TrackingModule'), 'TrackingModule');
+const Mensalidades = lazyNamed(() => import('./components/Mensalidades'), 'Mensalidades');
 const FinanceModule = lazyNamed(() => import('./components/FinanceModule'), 'FinanceModule');
 const KanbanModule = lazyNamed(() => import('./components/KanbanModule'), 'KanbanModule');
 const AgendaModule = lazyNamed(() => import('./components/AgendaModule'), 'AgendaModule');
@@ -175,7 +177,7 @@ import {
   WeekPillBars,
 } from './components/BentoWidgets';
 
-type NavTab = 'mesa' | 'equipe' | 'dashboard' | 'gestao' | 'contratos' | 'inbox' | 'kanban' | 'proposals' | 'customers' | 'processos' | 'tracking' | 'cash' | 'workflow' | 'agents' | 'operations' | 'catalog' | 'meetings' | 'connections' | 'pedagio' | 'rede' | 'chat';
+type NavTab = 'mesa' | 'equipe' | 'dashboard' | 'gestao' | 'contratos' | 'inbox' | 'kanban' | 'proposals' | 'customers' | 'processos' | 'tracking' | 'cash' | 'mensalidades' | 'workflow' | 'agents' | 'operations' | 'catalog' | 'meetings' | 'connections' | 'pedagio' | 'rede' | 'chat';
 type AgentsSubTab = 'consulta' | 'mapa' | 'biblioteca' | 'conectadas' | 'agentes' | 'skills';
 type ConnSubTab = 'wa' | 'voice' | 'ai' | 'mcp';
 type CashSubTab = 'visao' | 'pix' | 'custos' | 'estoque' | 'previa';
@@ -193,6 +195,7 @@ const NAV_TABS: NavTab[] = [
   'processos',
   'tracking',
   'cash',
+  'mensalidades',
   'workflow',
   'agents',
   'operations',
@@ -255,6 +258,7 @@ const SCREEN_META: Record<NavTab, { overline: string; title: string; subtitle: s
   contratos: { overline: 'Comercial', title: 'Contratos', subtitle: '' },
   tracking: { overline: 'Aquisição', title: 'Rastreamento', subtitle: '' },
   cash: { overline: 'Financeiro', title: 'Financeiro', subtitle: '' },
+  mensalidades: { overline: 'Financeiro', title: 'Mensalidades', subtitle: '' },
   workflow: { overline: 'Automação', title: 'Fluxograma', subtitle: '' },
   agents: { overline: 'Sistema', title: 'Consulta', subtitle: '' },
   operations: { overline: 'Unidade', title: 'Sala ao vivo', subtitle: '' },
@@ -749,6 +753,7 @@ export default function App() {
     tracking: ['rastreamento'],
     meetings: ['agenda'],
     cash: ['financeiro'],
+    mensalidades: ['financeiro'],
     catalog: ['catalogo'],
     agents: ['consulta', 'agentes'],
     workflow: ['agentes'],
@@ -1858,6 +1863,18 @@ export default function App() {
               {sidebarMini && (data.unifiedMetrics?.sidebar.financeAlerts ?? data.dailyClose.lowStock.length) > 0 && (
                 <span className="nav-badge-dot">{data.unifiedMetrics?.sidebar.financeAlerts ?? data.dailyClose.lowStock.length}</span>
               )}
+            </button>
+            <button
+              hidden={!podeAba('mensalidades')}
+              className={`nav-item ${tab === 'mensalidades' ? 'active' : ''}`}
+              type="button"
+              title="Mensalidades"
+              onClick={() => setTab('mensalidades')}
+            >
+              <span className="nav-item-left">
+                <CalendarClock size={17} />
+                {!sidebarMini && 'Mensalidades'}
+              </span>
             </button>
             <button
               hidden={!podeAba('catalog')}
@@ -3085,6 +3102,22 @@ export default function App() {
               setTab('connections');
             }}
             openExecutiveReport={abrirFechamentoDoDia}
+          />
+        )}
+
+        {tab === 'mensalidades' && (
+          <Mensalidades
+            toast={showToast}
+            podeConfigurar={podeNoCargo(eu, 'configuracoes', 'editar')}
+            aoAbrirConversa={(id) => {
+              setSelectedContactId(id);
+              setTab('inbox');
+            }}
+            aoAbrirConexoes={() => {
+              setSystemSubTab('provedores');
+              setTab('connections');
+            }}
+            aoCadastrarCliente={() => setTab('customers')}
           />
         )}
 

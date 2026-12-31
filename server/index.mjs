@@ -70,6 +70,7 @@ import { registerComissoesRoutes } from './comissoes.mjs';
 import { registerOperacaoEquipeRoutes } from './equipe.mjs';
 import { registerMesaRoutes } from './mesa.mjs';
 import { registerPacotesRoutes } from './pacotes.mjs';
+import { registerMensalidadesRoutes, iniciarRodadaDeMensalidades } from './mensalidades/rotas.mjs';
 import { registerDependenciasRoutes } from './dependencias.mjs';
 import { registerContratosRoutes, aceitarProposta, recusarProposta, aoCriarProposta, aoEnviarProposta, copiarDetalhes } from './contratos.mjs';
 import {
@@ -573,6 +574,8 @@ registerComissoesRoutes(app);
 registerOperacaoEquipeRoutes(app);
 registerMesaRoutes(app);
 registerPacotesRoutes(app);
+registerMensalidadesRoutes(app);
+iniciarRodadaDeMensalidades();
 registerDependenciasRoutes(app);
 registerCentralGestaoRoutes(app);
 iniciarRodadaDoClienteNoLoop();

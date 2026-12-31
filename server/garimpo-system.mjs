@@ -781,7 +781,7 @@ function buildConnectionsSummary(deps, req) {
   }
 
   const webhooks = {
-    mercadopago: [`${base}/api/webhooks/mercadopago`],
+    mercadopago: [comUnidade(`${base}/api/webhooks/mercadopago`)],
     stripe: [`${base}/api/webhooks/stripe`],
     asaas: [`${base}/api/webhooks/asaas`],
     evolution: [`${base}/api/webhooks/evolution`],
